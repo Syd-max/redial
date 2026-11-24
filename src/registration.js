@@ -110,7 +110,7 @@ function validateStep(number) {
     email.setCustomValidity(email.value && !normalizeEmail(email.value)
       ? "Masukkan alamat email yang valid, misalnya nama@email.com." : "");
   }
-  const panel = number === 1 ? dataStep : tactlinkStep;
+  const panel = [dataStep, tactlinkStep, dresscodeStep][number - 1];
   const invalid = panel.querySelector("input:invalid, select:invalid");
   if (!invalid) return true;
   if (step !== number) showStep(number, false);
@@ -220,7 +220,7 @@ form.addEventListener("submit", async (event) => {
     advanceToDresscode();
     return;
   }
-  if (!validateStep(1) || !validateStep(2)) return;
+  if (!validateStep(1) || !validateStep(2) || !validateStep(3)) return;
 
   const fields = {
     name: form.elements.name.value.trim(),
@@ -258,7 +258,7 @@ form.addEventListener("submit", async (event) => {
     if (result.code === "PAYMENT_PROOF_INVALID") {
       showUploadError(proofInput, proofError, result.error);
       status.textContent = "";
-      showStep(1, false);
+      showStep(3, false);
       proofInput.focus();
       return;
     }

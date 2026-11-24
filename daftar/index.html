@@ -69,13 +69,17 @@
         </h1>
       </div>
       <form id="registration-form" class="form-card" action="/api/pendaftaran" method="post" enctype="multipart/form-data" novalidate aria-label="Pendaftaran REDIAL 5.0">
+        <p class="registration-reminder" role="note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v6m0 4h.01" /></svg>
+          <span><strong>Kirim formulir sampai selesai.</strong> Tiket dikirim ke email setelah verifikasi pembayaran.</span>
+        </p>
         <div class="registration-step-header">
           <p id="registration-step-caption" tabindex="-1">Langkah 1 dari 3</p>
           <progress id="registration-progress" max="3" value="1" aria-label="Progres pendaftaran"></progress>
           <ol class="registration-steps" aria-label="Langkah pendaftaran">
             <li aria-current="step"><span aria-hidden="true">1</span> Data Pendaftaran</li>
             <li><span aria-hidden="true">2</span> Siapkan TactLink</li>
-            <li><span aria-hidden="true">3</span> Dresscode</li>
+            <li><span aria-hidden="true">3</span> Tiket</li>
           </ol>
         </div>
         <div id="registration-data-step">
@@ -123,6 +127,53 @@
             <label for="registration-email">Email</label>
             <input id="registration-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Contoh: nama@email.com" required />
           </div>
+          <button class="button form-submit" id="registration-next" type="button">Lanjut ke TactLink</button>
+        </div>
+        <div id="registration-tactlink-step" hidden>
+          <section class="tactlink-guide" aria-labelledby="tactlink-install-title">
+            <h2 id="tactlink-install-title">1. Unduh Aplikasi TactLink</h2>
+            <p>Unduh aplikasi TactLink untuk membuat kartu nama digital.</p>
+            <div class="tactlink-downloads">
+              <a href="https://apps.apple.com/id/app/tactlink/id1469516661" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" /><path d="M12 18h.01" /></svg>
+                App Store
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=com.tactlink.app" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5 5 5 5-5m-5 5V3" /></svg>
+                Google Play
+              </a>
+            </div>
+          </section>
+          <section class="tactlink-guide" aria-labelledby="tactlink-video-title">
+            <h2 id="tactlink-video-title">2. Video Panduan TactLink</h2>
+            <div class="tactlink-videos" role="group" aria-label="Pilih video panduan">
+              <button type="button" aria-pressed="true" data-video="v7jOZ2_Igu8" data-title="Panduan Registrasi Akun TactLink">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4" /><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2m4-13v6m-3-3h6" /></svg>
+                Daftar Akun
+              </button>
+              <button type="button" aria-pressed="false" data-video="DJ1zPGb8YTM" data-title="Panduan Melengkapi Profil TactLink">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" /><circle cx="8" cy="10" r="2" /><path d="M5 16a3 3 0 0 1 6 0m3-6h5m-5 4h5" /></svg>
+                Isi Profil
+              </button>
+              <button type="button" aria-pressed="false" data-video="jsNUHQI1EF4" data-title="Panduan Screenshot QR Code TactLink">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0h3v3m3-3v6h-6v-3" /></svg>
+                Ambil QR
+              </button>
+            </div>
+            <iframe class="tactlink-video" title="Panduan Registrasi Akun TactLink" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          </section>
+          <section class="registration-upload" aria-labelledby="tactlink-qr-title">
+            <h2 id="tactlink-qr-title"><label for="tactlink-qr">3. Foto Barcode / QR Kartu Nama Digital</label></h2>
+            <p id="tactlink-qr-help">Pilih tangkapan layar QR TactLink. Format JPG atau PNG, maksimal 2 MB.</p>
+            <input id="tactlink-qr" name="tactlinkQr" type="file" accept="image/jpeg,image/png" aria-describedby="tactlink-qr-help tactlink-qr-error" required />
+            <p class="registration-file-error" id="tactlink-qr-error" aria-live="polite"></p>
+          </section>
+          <div class="registration-step-actions">
+            <button class="button registration-step-back" id="registration-back" type="button">Kembali</button>
+            <button class="button" id="registration-dresscode-next" type="button">Lanjut ke Tiket</button>
+          </div>
+        </div>
+        <div id="registration-dresscode-step" hidden>
           <section class="sponsor-guide" aria-labelledby="sponsor-guide-title">
             <h2 id="sponsor-guide-title">Tiket</h2>
             <button class="sponsor-archive" type="button" aria-expanded="false" aria-controls="sponsor-archive-content" hidden>
@@ -184,53 +235,6 @@
             <input id="payment-proof" name="paymentProof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" aria-describedby="proof-help proof-error" required />
             <p class="registration-file-error" id="proof-error" aria-live="polite"></p>
           </section>
-          <button class="button form-submit" id="registration-next" type="button">Lanjut ke TactLink</button>
-        </div>
-        <div id="registration-tactlink-step" hidden>
-          <section class="tactlink-guide" aria-labelledby="tactlink-install-title">
-            <h2 id="tactlink-install-title">1. Unduh Aplikasi TactLink</h2>
-            <p>Unduh aplikasi TactLink untuk membuat kartu nama digital.</p>
-            <div class="tactlink-downloads">
-              <a href="https://apps.apple.com/id/app/tactlink/id1469516661" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" /><path d="M12 18h.01" /></svg>
-                App Store
-              </a>
-              <a href="https://play.google.com/store/apps/details?id=com.tactlink.app" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5 5 5 5-5m-5 5V3" /></svg>
-                Google Play
-              </a>
-            </div>
-          </section>
-          <section class="tactlink-guide" aria-labelledby="tactlink-video-title">
-            <h2 id="tactlink-video-title">2. Video Panduan TactLink</h2>
-            <div class="tactlink-videos" role="group" aria-label="Pilih video panduan">
-              <button type="button" aria-pressed="true" data-video="v7jOZ2_Igu8" data-title="Panduan Registrasi Akun TactLink">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4" /><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2m4-13v6m-3-3h6" /></svg>
-                Daftar Akun
-              </button>
-              <button type="button" aria-pressed="false" data-video="DJ1zPGb8YTM" data-title="Panduan Melengkapi Profil TactLink">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" /><circle cx="8" cy="10" r="2" /><path d="M5 16a3 3 0 0 1 6 0m3-6h5m-5 4h5" /></svg>
-                Isi Profil
-              </button>
-              <button type="button" aria-pressed="false" data-video="jsNUHQI1EF4" data-title="Panduan Screenshot QR Code TactLink">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0h3v3m3-3v6h-6v-3" /></svg>
-                Ambil QR
-              </button>
-            </div>
-            <iframe class="tactlink-video" title="Panduan Registrasi Akun TactLink" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-          </section>
-          <section class="registration-upload" aria-labelledby="tactlink-qr-title">
-            <h2 id="tactlink-qr-title"><label for="tactlink-qr">3. Foto Barcode / QR Kartu Nama Digital</label></h2>
-            <p id="tactlink-qr-help">Pilih tangkapan layar QR TactLink. Format JPG atau PNG, maksimal 2 MB.</p>
-            <input id="tactlink-qr" name="tactlinkQr" type="file" accept="image/jpeg,image/png" aria-describedby="tactlink-qr-help tactlink-qr-error" required />
-            <p class="registration-file-error" id="tactlink-qr-error" aria-live="polite"></p>
-          </section>
-          <div class="registration-step-actions">
-            <button class="button registration-step-back" id="registration-back" type="button">Kembali</button>
-            <button class="button" id="registration-dresscode-next" type="button">Lanjut ke Dresscode</button>
-          </div>
-        </div>
-        <div id="registration-dresscode-step" hidden>
           <section class="tactlink-guide registration-dresscode" aria-labelledby="registration-dresscode-title">
             <h2 id="registration-dresscode-title">Dresscode Event</h2>
             <img src="/assets/dresscode.jpg" width="650" height="870" alt="Panduan dresscode REDIAL 5.0" loading="lazy" />

@@ -2816,6 +2816,29 @@ video {
 @media (prefers-reduced-motion: reduce) {
   .sponsor-stamp, .sponsor-pocket-cover { transition: none; }
 }
+.registration-reminder {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 20px;
+  padding: 11px 13px;
+  border: 1px solid #e0cbb0;
+  border-radius: 10px;
+  background: #f7ecdb;
+  color: #624a38;
+  font-size: 0.81rem;
+  line-height: 1.5;
+}
+.registration-reminder svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
 .registration-step-header {
   margin-bottom: 26px;
 }
