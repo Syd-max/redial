@@ -23,6 +23,12 @@ export default async function registration(req, res) {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Metode tidak didukung." });
   }
+  if (process.env.REDIAL_REGISTRATION_OPEN !== "true") {
+    return res.status(410).json({
+      code: "REGISTRATION_CLOSED",
+      error: "Pendaftaran REDIAL 5.0 telah ditutup.",
+    });
+  }
   const contentType = req.headers["content-type"];
   if (contentType?.split(";")[0].trim().toLowerCase() !== "multipart/form-data")
     return res.status(415).json({ error: "Format data tidak valid." });

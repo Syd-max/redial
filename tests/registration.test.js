@@ -1,9 +1,28 @@
-import { test } from "node:test";
+import { beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { Readable } from "node:stream";
 import registration, { validateRegistration } from "../api/pendaftaran.js";
 import { validateRegistrationFields } from "../server/registration-store.js";
 import { maxProofBytes } from "../src/payment-proof.js";
+
+beforeEach((t) => {
+  const previous = process.env.REDIAL_REGISTRATION_OPEN;
+  process.env.REDIAL_REGISTRATION_OPEN = "true";
+  t.after(() => {
+    if (previous === undefined) delete process.env.REDIAL_REGISTRATION_OPEN;
+    else process.env.REDIAL_REGISTRATION_OPEN = previous;
+  });
+});
+
+test("rejects new registrations by default before reading uploads or accessing storage", async (t) => {
+  delete process.env.REDIAL_REGISTRATION_OPEN;
+  const fetch = t.mock.method(globalThis, "fetch", () => { throw new Error("Unexpected storage access"); });
+  const res = response();
+  await registration({ method: "POST", headers: {} }, res);
+  assert.equal(res.code, 410);
+  assert.equal(res.body.code, "REGISTRATION_CLOSED");
+  assert.equal(fetch.mock.callCount(), 0);
+});
 
 const valid = {
   name: " Nama ",
