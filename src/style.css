@@ -372,6 +372,12 @@ p {
     opacity 220ms ease,
     transform 360ms var(--dock-ease);
 }
+.nav-ticket .nav-label {
+  font-size: 0.92em;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+}
 .nav-icon {
   width: 20px;
   height: 20px;
@@ -2456,6 +2462,9 @@ video {
   justify-content: center;
   min-height: 46px;
   padding: 12px 22px;
+}
+.registration-success.registration-closed p {
+  margin-block: 14px 24px;
 }
 .registration-heading h1 {
   font-family: "Prata", Georgia, serif;
